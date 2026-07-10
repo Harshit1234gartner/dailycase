@@ -1,0 +1,95 @@
+// DailyCase Prisma schema.
+//
+// Local dev uses SQLite for zero-config setup. For production on Vercel +
+// Supabase/Neon, switch `provider` to "postgresql" and set DATABASE_URL.
+// SQLite does not support enums or scalar lists, so QuestionType/Difficulty
+// and tags are stored as String values validated in application code
+// (see src/lib/constants.ts). All enum values map cleanly to Postgres enums
+// if you migrate later.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String            @id @default(cuid())
+  name          String
+  email         String            @unique
+  passwordHash  String?
+  image         String?
+  institute     String? // e.g. "IIT Bombay"
+  branch        String?
+  year          Int?
+  role          String            @default("STUDENT") // STUDENT | ADMIN
+  createdAt     DateTime          @default(now())
+  attempts      Attempt[]
+  assignments   DailyAssignment[]
+  streak        Streak?
+  skillProgress SkillProgress[]
+}
+
+model Question {
+  id            String            @id @default(cuid())
+  type          String // GUESSTIMATE | CASE_STUDY
+  title         String
+  prompt        String
+  difficulty    String // EASY | MEDIUM | HARD
+  tags          String // comma-separated, e.g. "market-sizing,profitability"
+  idealApproach String // model approach used as grading reference
+  published     Boolean           @default(true)
+  createdAt     DateTime          @default(now())
+  assignments   DailyAssignment[]
+  attempts      Attempt[]
+}
+
+model DailyAssignment {
+  id           String   @id @default(cuid())
+  userId       String
+  questionId   String
+  assignedDate String // YYYY-MM-DD in IST, ensures one question per day
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question     Question @relation(fields: [questionId], references: [id])
+
+  @@unique([userId, assignedDate])
+}
+
+model Attempt {
+  id               String   @id @default(cuid())
+  userId           String
+  questionId       String
+  answerText       String
+  structuredAnswer Json? // { assumptions:[...], steps:[...], finalAnswer:"..." }
+  submittedAt      DateTime @default(now())
+  scores           Json // { structuring, assumptions, quantReasoning, communication, creativity } 0-10
+  overallScore     Float
+  feedbackText     String
+  modelAnswer      String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question         Question @relation(fields: [questionId], references: [id])
+}
+
+model SkillProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  skillArea String // structuring | assumptions | quantReasoning | communication | creativity
+  score     Float // rolling average, updated after each attempt
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, skillArea])
+}
+
+model Streak {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  lastActiveDate String? // YYYY-MM-DD in IST
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

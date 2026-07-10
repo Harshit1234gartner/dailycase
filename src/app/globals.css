@@ -3,25 +3,62 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0b0614;
+  --foreground: #f5f3ff;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(124, 58, 237, 0.25), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(236, 72, 153, 0.22), transparent 55%),
+    radial-gradient(800px 500px at 50% 110%, rgba(34, 211, 238, 0.18), transparent 60%),
+    #0b0614;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/10 bg-white/5 shadow-xl backdrop-blur-xl;
+  }
+  .card-light {
+    @apply rounded-3xl border border-slate-200 bg-white text-slate-900 shadow-xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-2xl px-5 py-2.5 text-sm font-bold transition-all duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-500 via-fuchsia-500 to-accent-pink text-white shadow-pop hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-white hover:bg-white/10;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/40 outline-none transition focus:border-brand-400 focus:bg-white/10 focus:ring-2 focus:ring-brand-500/40;
+  }
+  .label {
+    @apply mb-1 block text-sm font-semibold text-white/80;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-white/90;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-fuchsia-400 to-accent-cyan bg-clip-text text-transparent;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.5);
+  border-radius: 999px;
 }
