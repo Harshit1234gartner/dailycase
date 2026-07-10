@@ -4,6 +4,11 @@ DailyCase is a web-based practice platform for case interview and guesstimate pr
 
 
 
+
+
+
+
+
 ## Why DailyCase?
 - Daily deliberate practice keeps students engaged and builds momentum.
 - Adaptive question delivery balances guesstimates with case studies and adjusts difficulty based on performance.
