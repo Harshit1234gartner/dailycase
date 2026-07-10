@@ -2,6 +2,8 @@
 
 DailyCase is a web-based practice platform for case interview and guesstimate preparation. It delivers one AI-graded question per day, tracks skill development over time, and offers coaching guidance to help students improve with focused practice.
 
+
+
 ## Why DailyCase?
 - Daily deliberate practice keeps students engaged and builds momentum.
 - Adaptive question delivery balances guesstimates with case studies and adjusts difficulty based on performance.
